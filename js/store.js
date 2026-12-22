@@ -311,7 +311,17 @@
   let storageType = 'browser';
   let activeAdminPin = '';
   let lastStateSignature = '';
+  let syncEpoch = 0;
+  let syncInFlight = false;
+  let syncQueued = false;
+  let queuedAction = 'admin_save';
+  let queuedPrevPin = '';
+  let lastSyncErrorCallback = null;
   const listeners = new Set();
+
+  function onSyncError(fn) {
+    lastSyncErrorCallback = fn;
+  }
 
   function notify(meta) {
     listeners.forEach((fn) => {
@@ -370,28 +380,63 @@
     return headers;
   }
 
-  async function syncAdminStateToServer(actionName, previousPin) {
+  /**
+   * Serialized latest-state sync queue:
+   * Prevents concurrent POST race conditions when clicking +/- bands rapidly!
+   * Always guarantees the newest local state is what lands in Vercel Blob.
+   */
+  async function flushAdminSyncQueue() {
     if (!serverAvailable) return { ok: true };
-    const headers = { 'Content-Type': 'application/json' };
-    const pinToSend = previousPin || activeAdminPin;
-    if (pinToSend) headers['x-admin-pin'] = pinToSend;
+    if (syncInFlight) {
+      syncQueued = true;
+      return { ok: true, queued: true };
+    }
+
+    syncInFlight = true;
+    let lastResult = { ok: true };
 
     try {
-      const res = await fetch('/api/state', {
-        method: 'POST',
-        headers,
-        body: JSON.stringify({ action: actionName || 'admin_save', state }),
-      });
-      const json = await res.json();
-      if (res.ok && json.ok) {
-        if (json.storage) storageType = json.storage;
-        if (state.adminPin) activeAdminPin = String(state.adminPin);
-        return { ok: true };
+      while (true) {
+        syncQueued = false;
+        const actionToSend = queuedAction || 'admin_save';
+        const pinToSend = queuedPrevPin || activeAdminPin;
+        queuedAction = 'admin_save';
+        queuedPrevPin = '';
+
+        // Snapshot latest state right before sending
+        const payloadState = JSON.parse(JSON.stringify(state));
+        const headers = { 'Content-Type': 'application/json' };
+        if (pinToSend) headers['x-admin-pin'] = pinToSend;
+
+        try {
+          const res = await fetch('/api/state?_t=' + Date.now(), {
+            method: 'POST',
+            cache: 'no-store',
+            headers,
+            body: JSON.stringify({ action: actionToSend, state: payloadState }),
+          });
+          const json = await res.json();
+          if (res.ok && json.ok) {
+            if (json.storage) storageType = json.storage;
+            if (payloadState.adminPin) activeAdminPin = String(payloadState.adminPin);
+            lastStateSignature = JSON.stringify(state);
+            lastResult = { ok: true };
+          } else {
+            lastResult = { ok: false, status: res.status, error: json.error || 'บันทึกขึ้น Cloud ไม่สำเร็จ' };
+            if (lastSyncErrorCallback) lastSyncErrorCallback(lastResult);
+          }
+        } catch (err) {
+          lastResult = { ok: false, error: err.message };
+          if (lastSyncErrorCallback) lastSyncErrorCallback(lastResult);
+        }
+
+        if (!syncQueued) break;
       }
-      return { ok: false, error: json.error || 'บันทึกไปยังเซิร์ฟเวอร์ไม่สำเร็จ' };
-    } catch (err) {
-      return { ok: false, error: err.message };
+    } finally {
+      syncInFlight = false;
     }
+
+    return lastResult;
   }
 
   function migrateEventDate(s) {
@@ -407,7 +452,7 @@
     let migrated = migrateEventDate(state);
     if (window.location.protocol.startsWith('http')) {
       try {
-        const res = await fetch('/api/state', {
+        const res = await fetch('/api/state?_t=' + Date.now(), {
           cache: 'no-store',
           headers: activeAdminPin ? { 'x-admin-pin': activeAdminPin } : {},
         });
@@ -424,8 +469,9 @@
             saveLocalState();
           } else {
             // Initialize cloud/server state cleanly on first boot
-            const seedRes = await fetch('/api/state', {
+            const seedRes = await fetch('/api/state?_t=' + Date.now(), {
               method: 'POST',
+              cache: 'no-store',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ action: 'init_seed', state }),
             });
@@ -434,6 +480,7 @@
               if (seedJson.storage) storageType = seedJson.storage;
               if (seedJson.state && seedJson.state.bands) {
                 state = seedJson.state;
+                lastStateSignature = JSON.stringify(state);
                 saveLocalState();
               }
             }
@@ -451,18 +498,24 @@
 
   async function refreshFromServer() {
     if (!serverAvailable || !window.location.protocol.startsWith('http')) return false;
+    // Never overwrite local admin state while a write is in-flight or queued!
+    if (syncInFlight || syncQueued) return false;
+
+    const epochBefore = syncEpoch;
     try {
-      const res = await fetch('/api/state', {
+      const res = await fetch('/api/state?_t=' + Date.now(), {
         cache: 'no-store',
         headers: activeAdminPin ? { 'x-admin-pin': activeAdminPin } : {},
       });
       if (!res.ok) return false;
+      // Discard stale GET if a local edit happened while GET was in-flight
+      if (syncEpoch !== epochBefore || syncInFlight || syncQueued) return false;
+
       const data = await res.json();
       const serverState = data.state || (data.version === 3 ? data : null);
       if (serverState && serverState.bands && serverState.pricing && serverState.payment) {
         const sig = JSON.stringify(serverState);
         if (sig === lastStateSignature) {
-          // State unchanged — skip DOM rebuild and localStorage write completely!
           return false;
         }
         lastStateSignature = sig;
@@ -484,8 +537,9 @@
 
     if (serverAvailable) {
       try {
-        const res = await fetch('/api/state', {
+        const res = await fetch('/api/state?_t=' + Date.now(), {
           method: 'POST',
+          cache: 'no-store',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ action: 'admin_login', pin: cleanPin }),
         });
@@ -493,6 +547,7 @@
         if (res.ok && data.ok && data.state) {
           activeAdminPin = cleanPin;
           state = data.state;
+          lastStateSignature = JSON.stringify(state);
           if (data.storage) storageType = data.storage;
           saveLocalState();
           notify({ background: false });
@@ -525,10 +580,14 @@
       state.promotions.happyHour.enabled = false;
       state.promotions.happyHour.endsAt = null;
     }
+    syncEpoch++;
     lastStateSignature = JSON.stringify(state);
     saveLocalState();
-    syncAdminStateToServer('admin_save', options && options.previousPin);
+    queuedAction = (options && options.action) || 'admin_save';
+    if (options && options.previousPin) queuedPrevPin = options.previousPin;
+    const syncPromise = flushAdminSyncQueue();
     notify({ background: false });
+    return syncPromise;
   }
 
   function subscribe(fn) {
@@ -605,8 +664,10 @@
 
   async function submitVote(txInput) {
     if (serverAvailable) {
-      const res = await fetch('/api/state', {
+      syncEpoch++;
+      const res = await fetch('/api/state?_t=' + Date.now(), {
         method: 'POST',
+        cache: 'no-store',
         headers: buildAuthHeaders(),
         body: JSON.stringify({ action: 'submit_vote', tx: txInput }),
       });
@@ -616,6 +677,7 @@
       }
       if (data.state && data.state.bands) {
         state = data.state;
+        lastStateSignature = JSON.stringify(state);
         saveLocalState();
       }
       notify({ background: false });
@@ -717,11 +779,7 @@
   async function resetDemoData() {
     const prevPin = activeAdminPin;
     state = createDefaultState();
-    saveLocalState();
-    if (serverAvailable) {
-      await syncAdminStateToServer('admin_reset', prevPin);
-    }
-    notify({ background: false });
+    return commit({ action: 'admin_reset', previousPin: prevPin });
   }
 
   global.BandStore = {
@@ -729,6 +787,7 @@
     refreshFromServer,
     verifyAdminPin,
     clearAdminAuth,
+    onSyncError,
     getState: () => state,
     isServerSynced: () => serverAvailable,
     getStorageType: () => storageType,

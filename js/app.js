@@ -2114,6 +2114,16 @@
     applySiteModeChrome();
     bindEvents();
     Store.subscribe(renderAll);
+    Store.onSyncError((err) => {
+      if (err && err.status === 401) {
+        ui.adminUnlocked = false;
+        Store.clearAdminAuth();
+        renderAdminView(false);
+        showToast('สิทธิ์แอดมินหมดอายุ กรุณากรอก PIN เข้าสู่ระบบใหม่', 'error');
+      } else {
+        showToast('ซิงค์ขึ้น Cloud ไม่สำเร็จ: ' + (err && err.error ? err.error : 'ลองใหม่อีกครั้ง'), 'error');
+      }
+    });
     await Store.init();
     switchView(ui.currentView);
     setInterval(updateCountdownText, 1000);
@@ -2128,12 +2138,24 @@
       { passive: true }
     );
 
-    // Live polling so Vote, Stage, and Admin subdomains stay in real-time sync without jank!
-    const pollMs = SITE_MODE === 'stage' ? 6000 : SITE_MODE === 'admin' ? 12000 : 10000;
+    // Instant refresh the moment user switches back to Vote / Stage / Admin tab!
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && !ui.modalOpen) {
+        Store.refreshFromServer();
+      }
+    });
+    window.addEventListener('focus', () => {
+      if (!ui.modalOpen) {
+        Store.refreshFromServer();
+      }
+    });
+
+    // Fast diff-guarded polling (zero DOM work when state unchanged!)
+    const pollMs = SITE_MODE === 'stage' ? 3000 : SITE_MODE === 'admin' ? 8000 : 5000;
     setInterval(() => {
       if (document.hidden) return;
       if (ui.modalOpen) return;
-      if (Date.now() - lastScrollAt < 1800) return;
+      if (Date.now() - lastScrollAt < 1200) return;
       Store.refreshFromServer();
     }, pollMs);
   }

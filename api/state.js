@@ -69,6 +69,7 @@ async function saveState(state) {
     access: 'private',
     addRandomSuffix: false,
     allowOverwrite: true,
+    cacheControlMaxAge: 0,
     contentType: 'application/json',
   });
   return 'vercel-blob';
@@ -138,7 +139,9 @@ function calculateServerVotes(state, rawAmount) {
 
 export default async function handler(req, res) {
   const startedAt = performance.now();
-  res.setHeader('Cache-Control', 'no-store, max-age=0');
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+  res.setHeader('CDN-Cache-Control', 'no-store');
+  res.setHeader('Vercel-CDN-Cache-Control', 'no-store');
 
   try {
     const adminPinHeader = String(req.headers['x-admin-pin'] || '').trim();
