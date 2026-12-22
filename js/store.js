@@ -310,6 +310,7 @@
   let serverAvailable = false;
   let storageType = 'browser';
   let activeAdminPin = '';
+  let lastStateSignature = '';
   const listeners = new Set();
 
   function notify(meta) {
@@ -339,13 +340,17 @@
 
   function saveLocalState() {
     try {
-      const clone = JSON.parse(JSON.stringify(state));
-      if (clone.transactions && clone.transactions.length > 40) {
+      let serialized;
+      if (state.transactions && state.transactions.length > 40) {
+        const clone = JSON.parse(JSON.stringify(state));
         for (let i = 40; i < clone.transactions.length; i++) {
           clone.transactions[i].slipPreview = '';
         }
+        serialized = JSON.stringify(clone);
+      } else {
+        serialized = JSON.stringify(state);
       }
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(clone));
+      localStorage.setItem(STORAGE_KEY, serialized);
     } catch (err) {
       try {
         const stripped = JSON.parse(JSON.stringify(state));
@@ -415,6 +420,7 @@
           if (serverState && serverState.bands && serverState.pricing && serverState.payment) {
             state = serverState;
             migrated = migrateEventDate(state) || migrated;
+            lastStateSignature = JSON.stringify(state);
             saveLocalState();
           } else {
             // Initialize cloud/server state cleanly on first boot
@@ -454,6 +460,12 @@
       const data = await res.json();
       const serverState = data.state || (data.version === 3 ? data : null);
       if (serverState && serverState.bands && serverState.pricing && serverState.payment) {
+        const sig = JSON.stringify(serverState);
+        if (sig === lastStateSignature) {
+          // State unchanged — skip DOM rebuild and localStorage write completely!
+          return false;
+        }
+        lastStateSignature = sig;
         if (data.storage) storageType = data.storage;
         state = serverState;
         saveLocalState();
@@ -513,6 +525,7 @@
       state.promotions.happyHour.enabled = false;
       state.promotions.happyHour.endsAt = null;
     }
+    lastStateSignature = JSON.stringify(state);
     saveLocalState();
     syncAdminStateToServer('admin_save', options && options.previousPin);
     notify({ background: false });

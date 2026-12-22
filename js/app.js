@@ -2118,11 +2118,22 @@
     switchView(ui.currentView);
     setInterval(updateCountdownText, 1000);
 
-    // Live polling so Vote, Stage, and Admin subdomains stay in real-time sync!
-    const pollMs = SITE_MODE === 'stage' ? 4000 : SITE_MODE === 'admin' ? 8000 : 6000;
+    // Track passive scroll activity so background sync never stutters active scrolling
+    let lastScrollAt = 0;
+    window.addEventListener(
+      'scroll',
+      () => {
+        lastScrollAt = Date.now();
+      },
+      { passive: true }
+    );
+
+    // Live polling so Vote, Stage, and Admin subdomains stay in real-time sync without jank!
+    const pollMs = SITE_MODE === 'stage' ? 6000 : SITE_MODE === 'admin' ? 12000 : 10000;
     setInterval(() => {
       if (document.hidden) return;
       if (ui.modalOpen) return;
+      if (Date.now() - lastScrollAt < 1800) return;
       Store.refreshFromServer();
     }, pollMs);
   }
