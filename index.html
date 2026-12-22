@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MUSIC IN THE GARDEN — Full Band Live Voting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Great+Vibes&family=JetBrains+Mono:wght@500;700;800&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ethereal Pastel Sky, Clouds & Meadow Backdrop -->
+  <div class="garden-backdrop" aria-hidden="true">
+    <div class="sky-wash"></div>
+    <div class="cloud-glow cloud-1"></div>
+    <div class="cloud-glow cloud-2"></div>
+    <div class="cloud-glow cloud-3"></div>
+    <div class="floating-petals">
+      <span class="petal p1"></span>
+      <span class="petal p2"></span>
+      <span class="petal p3"></span>
+      <span class="petal p4"></span>
+      <span class="petal p5"></span>
+      <span class="petal p6"></span>
+    </div>
+    <!-- Sunlit Flower Meadow Horizon SVG -->
+    <svg class="meadow-horizon" viewBox="0 0 1440 260" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="hillBack" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#B9CF7E" stop-opacity="0.45"/>
+          <stop offset="100%" stop-color="#83A645" stop-opacity="0.72"/>
+        </linearGradient>
+        <linearGradient id="hillFront" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#8EA84B" stop-opacity="0.62"/>
+          <stop offset="100%" stop-color="#587528" stop-opacity="0.88"/>
+        </linearGradient>
+        <radialGradient id="pondShine" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#DDEEFF" stop-opacity="0.85"/>
+          <stop offset="65%" stop-color="#A8C8EA" stop-opacity="0.5"/>
+          <stop offset="100%" stop-color="#7EA6D4" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <path d="M0,130 Q260,72 560,122 T1120,104 Q1300,82 1440,118 L1440,260 L0,260 Z" fill="url(#hillBack)"/>
+      <path d="M0,168 Q340,118 720,162 T1440,148 L1440,260 L0,260 Z" fill="url(#hillFront)"/>
+      <ellipse cx="720" cy="212" rx="220" ry="34" fill="url(#pondShine)"/>
+      <!-- Soft Meadow Flowers & Sakura Blossoms -->
+      <g opacity="0.9">
+        <circle cx="155" cy="186" r="10" fill="#F8B4CD"/><circle cx="155" cy="186" r="4" fill="#FFF7D6"/>
+        <circle cx="245" cy="212" r="6" fill="#FFFFFF"/><circle cx="245" cy="212" r="2.2" fill="#F5C451"/>
+        <circle cx="365" cy="176" r="14" fill="#F6A6C1"/><circle cx="378" cy="184" r="9" fill="#FAD2E0"/>
+        <circle cx="485" cy="204" r="6" fill="#FFFFFF"/><circle cx="485" cy="204" r="2.4" fill="#F5C451"/>
+        <circle cx="950" cy="196" r="7" fill="#FFFFFF"/><circle cx="950" cy="196" r="2.5" fill="#F5C451"/>
+        <circle cx="1075" cy="180" r="13" fill="#F6A6C1"/><circle cx="1090" cy="190" r="8" fill="#FCE0EC"/>
+        <circle cx="1215" cy="210" r="9" fill="#F8B4CD"/><circle cx="1215" cy="210" r="3.5" fill="#FFF7D6"/>
+        <circle cx="1330" cy="186" r="6" fill="#FFFFFF"/><circle cx="1330" cy="186" r="2.4" fill="#F5C451"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Live Promo Alert Banner (Golden Hour x2 / Early Bloom) -->
+  <div id="promo-banner" class="promo-banner hidden" role="status">
+    <div class="container promo-banner-inner">
+      <div class="promo-banner-left">
+        <span class="promo-pill-pulse">LIVE PROMO</span>
+        <strong id="promo-banner-title">✨ GOLDEN HOUR ENCORE คะแนนคูณ 2!</strong>
+        <span id="promo-banner-desc" class="promo-banner-desc"></span>
+      </div>
+      <div class="promo-banner-right">
+        <span id="promo-countdown" class="mono-countdown hidden"></span>
+        <button class="btn-banner-cta" data-action="open-vote-modal">โหวตตอนนี้เลย →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Glass Navigation -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#vote" class="brand" data-nav="vote">
+        <span class="brand-mark" aria-hidden="true">
+          <!-- Miniature Liquid Chrome Eighth Note -->
+          <svg viewBox="0 0 36 36" width="24" height="24" fill="none">
+            <defs>
+              <linearGradient id="navNoteChrome" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="35%" stop-color="#94A3B8"/>
+                <stop offset="68%" stop-color="#334155"/>
+                <stop offset="100%" stop-color="#E2E8F0"/>
+              </linearGradient>
+            </defs>
+            <path d="M16 6V24.2C14.9 23.4 13.4 23 11.8 23.3C9 23.8 7 26.2 7.5 28.7C8 31.2 10.7 32.7 13.5 32.2C16.1 31.7 18 29.5 18 27V13.2L27.5 16.2C28.4 16.5 29.2 15.8 29.2 14.9V10.4C29.2 9.7 28.8 9.1 28.1 8.8L17.8 5.2C16.9 4.9 16 5.2 16 6Z" fill="url(#navNoteChrome)" stroke="#475569" stroke-width="0.9"/>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <span id="nav-event-name" class="brand-title">MUSIC IN THE GARDEN</span>
+          <span class="brand-sub"><span class="live-dot"></span> FULL BAND VOTING • SMO ENG</span>
+        </div>
+      </a>
+
+      <nav class="nav-tabs" aria-label="เมนูหลัก">
+        <button class="nav-tab active" data-nav="vote">🌸 โหวต Full Band</button>
+        <button class="nav-tab" data-nav="leaderboard">🏆 อันดับ &amp; สลิปสด</button>
+        <button class="nav-tab" data-nav="stage">📺 จอเวที</button>
+        <button class="nav-tab" data-nav="admin">
+          ⚙️ แอดมิน
+          <span id="nav-pending-badge" class="badge-count hidden">0</span>
+        </button>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="nav-stat">
+          <span class="nav-stat-label">ยอดโหวตรวม</span>
+          <strong id="nav-total-votes" class="nav-stat-val mono">0</strong>
+        </div>
+        <button class="btn btn-primary btn-sm" data-action="open-vote-modal">โหวตเลย</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- ==================== VIEW 1: MAIN VOTING ==================== -->
+    <section id="view-vote" class="view-section active">
+      <!-- Signature Music in the Garden Hero -->
+      <div class="container hero-stage-card">
+        <div class="hero-top-crest">
+          <span class="crest-badge" id="hero-organizer">ENG • SMO คณะวิศวกรรมศาสตร์</span>
+          <span class="live-chip"><span class="live-dot"></span> เปิดรับโหวตสด</span>
+          <span id="hero-sync-chip" class="sync-chip">Local Mode</span>
+        </div>
+
+        <div class="hero-split">
+          <div class="hero-editorial">
+            <div class="script-category-wrap">
+              <span class="script-category">Full Band</span>
+              <span class="script-category-pill">การประกวดวงดนตรี Full Band</span>
+            </div>
+
+            <h1 id="hero-title" class="chrome-title" data-text="MUSIC IN THE GARDEN">
+              <span class="chrome-line-1">MUSIC</span>
+              <span class="chrome-line-2"><small class="chrome-in-the">IN THE</small> GARDEN</span>
+            </h1>
+
+            <p class="hero-tagline" id="hero-tagline">“ ALL MUSIC IS BEAUTIFUL ”</p>
+            <div class="hero-date-pill" id="hero-date">5 February 2027</div>
+
+            <p id="hero-subtitle" class="hero-subtitle">
+              ร่วมโหวตเชียร์วงดนตรี Full Band ที่คุณชื่นชอบ ผ่านคิวอาร์โค้ดพร้อมเพย์ ตรวจสลิปอัตโนมัติ คะแนนขึ้นจอทันที
+            </p>
+
+            <div class="hero-cta-row">
+              <button class="btn btn-primary btn-lg" data-action="open-vote-modal">
+                🌸 โหวตวงโปรดเลย (เริ่มต้น 20฿)
+              </button>
+              <a href="#pricing-section" class="btn btn-glass btn-lg">ดูเรทโหวต &amp; โปรโมชั่น</a>
+            </div>
+          </div>
+
+          <!-- Centerpiece 3D Chrome Music Note + Live Metrics Glass Card -->
+          <div class="hero-visual-col">
+            <div class="chrome-note-showcase" aria-hidden="true">
+              <div class="sparkle s1">✦</div>
+              <div class="sparkle s2">✦</div>
+              <div class="sparkle s3">✧</div>
+              <svg class="chrome-note-svg" viewBox="0 0 180 185" fill="none">
+                <defs>
+                  <linearGradient id="liquidChromeBody" x1="15%" y1="5%" x2="85%" y2="95%">
+                    <stop offset="0%" stop-color="#FFFFFF"/>
+                    <stop offset="18%" stop-color="#DCE8F8"/>
+                    <stop offset="38%" stop-color="#475569"/>
+                    <stop offset="54%" stop-color="#F8FAFC"/>
+                    <stop offset="72%" stop-color="#334155"/>
+                    <stop offset="88%" stop-color="#CBD5E1"/>
+                    <stop offset="100%" stop-color="#FFFFFF"/>
+                  </linearGradient>
+                  <radialGradient id="noteHeadSpecular" cx="35%" cy="30%" r="65%">
+                    <stop offset="0%" stop-color="#FFFFFF"/>
+                    <stop offset="40%" stop-color="#CBD5E1"/>
+                    <stop offset="75%" stop-color="#475569"/>
+                    <stop offset="100%" stop-color="#1E293B"/>
+                  </radialGradient>
+                  <filter id="chromeDrop" x="-20%" y="-20%" width="140%" height="140%">
+                    <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#475569" flood-opacity="0.26"/>
+                  </filter>
+                </defs>
+                <!-- Shimmering Garden Water Ripple -->
+                <ellipse cx="90" cy="164" rx="68" ry="12" fill="rgba(167, 200, 236, 0.45)" stroke="rgba(255,255,255,0.85)" stroke-width="1.5"/>
+                <ellipse cx="90" cy="164" rx="44" ry="7" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="1.2"/>
+                <!-- Liquid Metallic Eighth Note -->
+                <g filter="url(#chromeDrop)">
+                  <path d="M90 22 C90 17 95 14 100 17 C115 26 131 44 134 69 C136 88 127 104 118 113 C114 117 110 112 113 106 C119 95 122 83 118 70 C114 58 106 50 100 46 L100 124 C100 144 82 158 61 154 C44 151 34 136 39 121 C44 106 64 98 81 103 C84 104 87 105 90 107 Z" fill="url(#liquidChromeBody)" stroke="#FFFFFF" stroke-width="1.8"/>
+                  <ellipse cx="67" cy="129" rx="25" ry="19" transform="rotate(-16 67 129)" fill="url(#noteHeadSpecular)" stroke="rgba(255,255,255,0.85)" stroke-width="1.4"/>
+                  <!-- Glossy Highlight Sliver -->
+                  <path d="M52 122 Q64 113 78 117" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" opacity="0.85"/>
+                  <path d="M95 27 L95 104" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.72"/>
+                </g>
+              </svg>
+            </div>
+
+            <div class="hero-metrics-card">
+              <div class="metrics-grid">
+                <div class="metric-item">
+                  <span class="metric-label">คะแนนโหวตทั้งหมด</span>
+                  <strong id="hero-total-votes" class="metric-num mono">0</strong>
+                </div>
+                <div class="metric-item">
+                  <span class="metric-label">วง Full Band เข้าชิง</span>
+                  <strong id="hero-band-count" class="metric-num mono">6</strong>
+                </div>
+                <div class="metric-item">
+                  <span class="metric-label">เรทฐานเริ่มต้น</span>
+                  <strong id="hero-base-rate" class="metric-num mono">10฿<small>/โหวต</small></strong>
+                </div>
+                <div class="metric-item">
+                  <span class="metric-label">โบนัสสูงสุด</span>
+                  <strong class="metric-num mono accent-rose">+60%</strong>
+                </div>
+              </div>
+
+              <!-- Community Milestone Bar -->
+              <div class="milestone-box">
+                <div class="milestone-head">
+                  <span>🎁 เป้าหมายปลดล็อกรางวัลทั้งงาน</span>
+                  <strong class="mono"><span id="milestone-current">0</span> / <span id="milestone-goal">1,000</span> โหวต</strong>
+                </div>
+                <div class="progress-track">
+                  <div id="milestone-fill" class="progress-fill" style="width: 0%"></div>
+                </div>
+                <p id="milestone-reward" class="milestone-note">ปลดล็อกโชว์พิเศษ Sunset Encore + สุ่มแจกของที่ระลึก SMO 5 รางวัล!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top 3 Stage Podium -->
+      <div class="container section-block">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">LIVE TOP 3 • FULL BAND</span>
+            <h2 class="section-title">อันดับผู้นำคะแนนโหวตในสวนตอนนี้</h2>
+          </div>
+          <button class="btn btn-glass btn-sm" data-nav="stage">เปิดโหมดจอเวที ↗</button>
+        </div>
+        <div id="podium-grid" class="podium-grid"></div>
+      </div>
+
+      <!-- All Competing Full Bands -->
+      <div class="container section-block" id="bands-section">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">FULL BAND CONTESTANTS</span>
+            <h2 class="section-title">เลือกวง Full Band ที่คุณอยากเชียร์</h2>
+          </div>
+          <div class="filter-bar">
+            <input type="search" id="band-search" class="input-search" placeholder="ค้นหาชื่อวง / แนวเพลง..." />
+            <select id="band-sort" class="select-compact" aria-label="เรียงลำดับวง">
+              <option value="votes">เรียงตามคะแนนสูงสุด</option>
+              <option value="number">เรียงตามหมายเลขวง</option>
+            </select>
+          </div>
+        </div>
+        <div id="bands-grid" class="bands-grid"></div>
+      </div>
+
+      <!-- Pricing Packages & Promotions Section -->
+      <div class="container section-block" id="pricing-section">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">VOTE PACKAGES &amp; GARDEN PROMOTIONS</span>
+            <h2 class="section-title">แพ็กเกจโหวต &amp; โปรโมชั่นสุดคุ้ม</h2>
+            <p class="section-desc">
+              ราคาฐาน <strong id="pricing-base-text">10 บาท = 1 โหวต</strong> (ขั้นต่ำต่อสลิป <span id="pricing-min-text">20</span> บาท) ยิ่งโหวตแพ็กใหญ่ ยิ่งได้คะแนนโบนัสเพิ่มสูงสุด +60% • คลิกแพ็กเกจเพื่อโหวตทันที
+            </p>
+          </div>
+        </div>
+
+        <div id="promo-packages-grid" class="packages-showcase-grid"></div>
+
+        <!-- Event Promotions Highlight Cards -->
+        <div class="promos-strip">
+          <div class="promo-feature-card" id="promo-card-hh">
+            <div class="promo-feature-icon">✨</div>
+            <div class="promo-feature-body">
+              <div class="promo-feature-top">
+                <h3>Golden Hour Encore ×2</h3>
+                <span id="promo-status-hh" class="status-pill status-standby">รอเปิดช่วงนาทีทอง</span>
+              </div>
+              <p>ช่วงแดดร่มลมตกขณะวงขึ้นโชว์สด หรือ 15 นาทีสุดท้ายก่อนปิดโหวต แอดมินเปิดคูณ 2 ได้ทันที!</p>
+            </div>
+          </div>
+
+          <div class="promo-feature-card" id="promo-card-eb">
+            <div class="promo-feature-icon">🌷</div>
+            <div class="promo-feature-body">
+              <div class="promo-feature-top">
+                <h3>Early Bloom โหวตไว +20%</h3>
+                <span id="promo-status-eb" class="status-pill status-standby">ตามรอบเวลา</span>
+              </div>
+              <p>กระตุ้นการโหวตตั้งแต่เปิดสวน รับคะแนนโบนัสพิเศษเพิ่มอีก 20% จากทุกแพ็กเกจ</p>
+            </div>
+          </div>
+
+          <div class="promo-feature-card">
+            <div class="promo-feature-icon">💌</div>
+            <div class="promo-feature-body">
+              <div class="promo-feature-top">
+                <h3>Garden Note ขึ้นจอเวที</h3>
+                <span class="status-pill status-live">เปิดใช้งาน</span>
+              </div>
+              <p>โหวตตั้งแต่ <strong id="promo-shoutout-min">100</strong> บาทขึ้นไป พิมพ์ข้อความเชียร์วงโปรดขึ้นแถบสดและจอในสวนได้เลย</p>
+            </div>
+          </div>
+
+          <div class="promo-feature-card">
+            <div class="promo-feature-icon">🛡️</div>
+            <div class="promo-feature-body">
+              <div class="promo-feature-top">
+                <h3>ตรวจ Mini-QR สลิปอัตโนมัติ</h3>
+                <span class="status-pill status-live">กันสลิปซ้ำ 100%</span>
+              </div>
+              <p>ระบบอ่านรหัสอ้างอิงจาก Mini-QR สลิปธนาคารไทยทุกธนาคาร เช็คความถูกต้องและกันการใช้สลิปเดิมซ้ำ</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Fan Shoutouts & Verified Activity -->
+      <div class="container section-block">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">GARDEN NOTES &amp; VERIFIED VOTES</span>
+            <h2 class="section-title">ข้อความเชียร์สด &amp; สลิปล่าสุดที่ผ่านการตรวจสอบ</h2>
+          </div>
+          <button class="btn btn-glass btn-sm" data-nav="leaderboard">ดูประวัติทั้งหมด →</button>
+        </div>
+        <div id="live-feed-grid" class="live-feed-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: LEADERBOARD & LEDGER ==================== -->
+    <section id="view-leaderboard" class="view-section">
+      <div class="container section-block">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">REAL-TIME FULL BAND STANDINGS</span>
+            <h2 class="section-title">ตารางคะแนนโหวต Full Band ทั้งหมด</h2>
+          </div>
+          <button class="btn btn-primary btn-sm" data-action="open-vote-modal">+ โหวตเพิ่มคะแนน</button>
+        </div>
+
+        <div class="leaderboard-layout">
+          <div class="panel-card">
+            <h3 class="panel-title">อันดับวงดนตรีเรียลไทม์</h3>
+            <div id="full-leaderboard-list" class="rank-list"></div>
+          </div>
+
+          <div class="panel-card">
+            <h3 class="panel-title">👑 ทำเนียบ Top Supporters ประจำสวน</h3>
+            <div id="top-supporters-list" class="supporters-list"></div>
+          </div>
+        </div>
+
+        <div class="panel-card" style="margin-top: 24px;">
+          <div class="panel-head-row">
+            <h3 class="panel-title">🧾 บันทึกสลิปโหวตที่ยืนยันแล้ว (โปร่งใส ตรวจสอบได้)</h3>
+            <span class="muted-text">ซ่อนข้อมูลส่วนตัว แสดงเฉพาะเลข Ref ย่อและคะแนนที่ได้รับ</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>เวลา</th>
+                  <th>ผู้โหวต</th>
+                  <th>วง Full Band</th>
+                  <th>ธนาคาร / เลข Ref</th>
+                  <th>แพ็กเกจ</th>
+                  <th class="num-col">คะแนนที่ได้</th>
+                  <th>สถานะ</th>
+                </tr>
+              </thead>
+              <tbody id="public-ledger-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: BIG SCREEN STAGE MODE ==================== -->
+    <section id="view-stage" class="view-section">
+      <div class="container stage-screen">
+        <div class="stage-header">
+          <div>
+            <div class="hero-top-crest" style="justify-content:flex-start; margin-bottom:6px;">
+              <span class="live-chip"><span class="live-dot"></span> LIVE GARDEN STAGE DISPLAY</span>
+              <span class="script-category-inline">Full Band</span>
+            </div>
+            <h2 id="stage-event-title" class="stage-title">MUSIC IN THE GARDEN</h2>
+          </div>
+          <div class="stage-controls">
+            <div class="stage-total-box">
+              <span>TOTAL VOTES</span>
+              <strong id="stage-total-votes" class="mono">0</strong>
+            </div>
+            <button id="btn-stage-fullscreen" class="btn btn-glass">⛶ เต็มจอ</button>
+            <button class="btn btn-primary" data-nav="vote">← กลับหน้าโหวต</button>
+          </div>
+        </div>
+
+        <div id="stage-hh-alert" class="stage-hh-alert hidden">
+          ✨ GOLDEN HOUR ENCORE ACTIVE — ทุกโหวตตอนนี้รับคะแนนคูณ <span id="stage-hh-mult">2</span> ทันที!
+        </div>
+
+        <div class="stage-body">
+          <div class="stage-bars-panel">
+            <div id="stage-race-bars" class="stage-race-bars"></div>
+          </div>
+
+          <aside class="stage-side-panel">
+            <div class="stage-qr-card">
+              <span class="stage-qr-tag">สแกนเพื่อโหวต Full Band</span>
+              <div id="stage-qr-container" class="stage-qr-box"></div>
+              <p id="stage-qr-account" class="stage-qr-acc"></p>
+              <p class="stage-qr-rate">เริ่มต้น 20฿ • โบนัสสูงสุด +60%</p>
+            </div>
+
+            <div class="stage-shoutout-card">
+              <span class="stage-qr-tag">💌 GARDEN NOTE ล่าสุด</span>
+              <div id="stage-shoutout-box" class="stage-shoutout-list"></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: ADMIN PANEL ==================== -->
+    <section id="view-admin" class="view-section">
+      <div class="container section-block">
+        <!-- Admin PIN Lock Screen -->
+        <div id="admin-lock-screen" class="admin-lock-card">
+          <div class="lock-icon">🔐</div>
+          <h2>ระบบจัดการผู้จัดงาน SMO (Admin Panel)</h2>
+          <p class="muted-text">ตั้งค่า QR Code รับเงิน, ราคาโหวต, เปิด/ปิดโปรโมชั่น Golden Hour ×2, จัดการวง Full Band และตรวจสอบสลิป</p>
+          <form id="admin-pin-form" class="pin-form">
+            <input type="password" id="admin-pin-input" class="input-field pin-input" placeholder="กรอกรหัส PIN (ค่าเริ่มต้น: 1234)" maxlength="12" autocomplete="off" />
+            <button type="submit" class="btn btn-primary">เข้าสู่ระบบแอดมิน</button>
+          </form>
+          <p id="admin-pin-error" class="error-text hidden">รหัส PIN ไม่ถูกต้อง (ค่าเริ่มต้นคือ 1234)</p>
+        </div>
+
+        <!-- Admin Unlocked Workspace -->
+        <div id="admin-workspace" class="hidden">
+          <div class="admin-top-bar">
+            <div>
+              <span class="section-kicker">SMO ORGANIZER CONTROL CENTER</span>
+              <h2 class="section-title">แดชบอร์ดจัดการโหวต Music in the Garden</h2>
+            </div>
+            <div class="admin-top-actions">
+              <button id="btn-export-csv" class="btn btn-glass btn-sm">📥 Export รายงาน CSV</button>
+              <button id="btn-admin-logout" class="btn btn-glass btn-sm">🔒 ล็อกหน้าแอดมิน</button>
+            </div>
+          </div>
+
+          <!-- Admin KPI Summary -->
+          <div class="admin-kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-label">ยอดเงินโอนที่อนุมัติแล้ว</span>
+              <strong id="kpi-revenue" class="kpi-value mono accent-meadow">฿0</strong>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">คะแนนโหวตรวมทั้งหมด</span>
+              <strong id="kpi-votes" class="kpi-value mono accent-rose">0</strong>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">สลิปรอตรวจสอบ</span>
+              <strong id="kpi-pending" class="kpi-value mono accent-amber">0</strong>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">รายการสลิปทั้งหมด</span>
+              <strong id="kpi-tx-count" class="kpi-value mono">0</strong>
+            </div>
+          </div>
+
+          <!-- Admin Sub-Navigation -->
+          <div class="admin-subtabs">
+            <button class="admin-subtab active" data-admin-tab="slips">🧾 คิวตรวจสลิป &amp; ธุรกรรม</button>
+            <button class="admin-subtab" data-admin-tab="qr">📱 ตั้งค่า QR รับเงิน</button>
+            <button class="admin-subtab" data-admin-tab="pricing">🏷️ ราคาโหวต &amp; โปรโมชั่น</button>
+            <button class="admin-subtab" data-admin-tab="bands">🎸 จัดการวง Full Band</button>
+            <button class="admin-subtab" data-admin-tab="system">🛡️ โหมดตรวจสลิป &amp; API</button>
+          </div>
+
+          <!-- Admin Tab 1: Slips Queue & Ledger -->
+          <div id="admin-tab-slips" class="admin-tab-panel active">
+            <div class="panel-card">
+              <div class="panel-head-row">
+                <h3 class="panel-title">รายการสลิปโอนเงินทั้งหมด</h3>
+                <div class="filter-pills">
+                  <button class="pill-btn active" data-tx-filter="all">ทั้งหมด</button>
+                  <button class="pill-btn" data-tx-filter="pending">รอตรวจสอบ</button>
+                  <button class="pill-btn" data-tx-filter="approved">อนุมัติแล้ว</button>
+                  <button class="pill-btn" data-tx-filter="rejected">ปฏิเสธ</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>เวลา</th>
+                      <th>สลิป</th>
+                      <th>ผู้โหวต / วง</th>
+                      <th>ธนาคาร &amp; เลข Ref (Mini-QR)</th>
+                      <th class="num-col">ยอดเงิน</th>
+                      <th class="num-col">คะแนน</th>
+                      <th>สถานะ</th>
+                      <th>จัดการ</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-tx-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Admin Tab 2: QR Code Payment Config -->
+          <div id="admin-tab-qr" class="admin-tab-panel">
+            <div class="admin-two-col">
+              <div class="panel-card">
+                <h3 class="panel-title">กำหนดคิวอาร์โค้ดรับเงินโหวต</h3>
+                <form id="admin-qr-form" class="form-stack">
+                  <div class="form-group">
+                    <label>รูปแบบคิวอาร์โค้ดที่แสดงให้ผู้โหวต</label>
+                    <div class="radio-cards">
+                      <label class="radio-card">
+                        <input type="radio" name="qrMode" value="promptpay" />
+                        <span>
+                          <strong>สร้าง PromptPay QR อัตโนมัติ</strong>
+                          <small>รองรับล็อกยอดเงินตามแพ็กเกจอัตโนมัติ (แนะนำ ป้องกันโอนยอดผิด)</small>
+                        </span>
+                      </label>
+                      <label class="radio-card">
+                        <input type="radio" name="qrMode" value="custom" />
+                        <span>
+                          <strong>อัปโหลดรูป QR ของฉันเอง</strong>
+                          <small>ใช้รูป QR บัญชีสโมสร / แม่มณี / K-Shop ที่เตรียมไว้</small>
+                        </span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div id="qr-promptpay-fields" class="form-stack">
+                    <div class="form-group">
+                      <label for="cfg-promptpay-id">เบอร์โทรพร้อมเพย์ (10 หลัก) / เลขผู้เสียภาษี (13 หลัก) / e-Wallet (15 หลัก)</label>
+                      <input type="text" id="cfg-promptpay-id" class="input-field mono" placeholder="เช่น 0891234567" />
+                    </div>
+                    <label class="checkbox-row">
+                      <input type="checkbox" id="cfg-lock-amount" />
+                      <span>ล็อกยอดเงินใน QR อัตโนมัติตามแพ็กเกจที่ผู้โหวตเลือก</span>
+                    </label>
+                  </div>
+
+                  <div id="qr-custom-fields" class="form-stack hidden">
+                    <div class="form-group">
+                      <label for="cfg-custom-qr-file">อัปโหลดรูป QR Code รับเงินของคุณ (PNG / JPG)</label>
+                      <input type="file" id="cfg-custom-qr-file" accept="image/*" class="input-field" />
+                    </div>
+                    <button type="button" id="btn-clear-custom-qr" class="btn btn-glass btn-sm">ลบรูป QR ที่อัปโหลดไว้</button>
+                  </div>
+
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="cfg-account-name">ชื่อบัญชีรับเงินที่แสดงหน้าเว็บ</label>
+                      <input type="text" id="cfg-account-name" class="input-field" />
+                    </div>
+                    <div class="form-group">
+                      <label for="cfg-bank-label">ชื่อธนาคาร / ช่องทาง</label>
+                      <input type="text" id="cfg-bank-label" class="input-field" />
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="cfg-min-amount">ยอดโอนขั้นต่ำต่อสลิป (บาท)</label>
+                    <input type="number" id="cfg-min-amount" class="input-field mono" min="1" step="1" />
+                    <small class="help-text">แนะนำขั้นต่ำ 20 บาท เพื่อประหยัดโควต้าค่าบริการ API ตรวจสลิปต่อครั้ง</small>
+                  </div>
+
+                  <button type="submit" class="btn btn-primary">💾 บันทึกการตั้งค่า QR Code</button>
+                </form>
+              </div>
+
+              <div class="panel-card qr-preview-panel">
+                <h3 class="panel-title">ตัวอย่าง QR ที่ผู้โหวตจะเห็น (ทดสอบยอด 100฿)</h3>
+                <div id="admin-qr-preview-box" class="qr-card-frame"></div>
+                <p id="admin-qr-preview-meta" class="muted-text" style="text-align:center; margin-top:12px;"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Admin Tab 3: Pricing & Promotions -->
+          <div id="admin-tab-pricing" class="admin-tab-panel">
+            <div class="admin-two-col">
+              <div class="panel-card promo-control-card">
+                <div class="panel-head-row">
+                  <h3 class="panel-title">✨ ควบคุม Golden Hour (นาทีทองคูณคะแนน)</h3>
+                  <label class="switch">
+                    <input type="checkbox" id="promo-hh-toggle" />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+                <p class="muted-text">เปิดใช้งานระหว่างวงกำลังขึ้นโชว์สดในสวน หรือ 15 นาทีสุดท้ายก่อนปิดโหวตเพื่อกระตุ้นยอดโอนพุ่ง!</p>
+                <div class="form-row-2" style="margin-top:14px;">
+                  <div class="form-group">
+                    <label for="promo-hh-mult">ตัวคูณคะแนน</label>
+                    <select id="promo-hh-mult" class="input-field">
+                      <option value="1.5">×1.5 เท่า</option>
+                      <option value="2">×2 เท่า (แนะนำ)</option>
+                      <option value="3">×3 เท่า (Final Rush)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="promo-hh-duration">ตั้งเวลานับถอยหลัง</label>
+                    <select id="promo-hh-duration" class="input-field">
+                      <option value="0">ไม่จำกัดเวลา (เปิดค้างไว้)</option>
+                      <option value="15">15 นาที</option>
+                      <option value="30">30 นาที</option>
+                      <option value="60">60 นาที</option>
+                    </select>
+                  </div>
+                </div>
+                <button id="btn-save-hh" class="btn btn-primary btn-sm" style="margin-top:12px;">อัปเดตสถานะ Golden Hour</button>
+              </div>
+
+              <div class="panel-card promo-control-card">
+                <div class="panel-head-row">
+                  <h3 class="panel-title">🌷 ควบคุม Early Bloom &amp; เกณฑ์โบนัส</h3>
+                  <label class="switch">
+                    <input type="checkbox" id="promo-eb-toggle" />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+                <div class="form-row-2" style="margin-top:12px;">
+                  <div class="form-group">
+                    <label for="promo-eb-percent">โบนัส Early Bloom (%)</label>
+                    <input type="number" id="promo-eb-percent" class="input-field mono" min="5" max="100" />
+                  </div>
+                  <div class="form-group">
+                    <label for="cfg-base-price">ราคาฐาน (บาท / 1 โหวต)</label>
+                    <input type="number" id="cfg-base-price" class="input-field mono" min="1" />
+                  </div>
+                </div>
+                <div class="form-row-2" style="margin-top:10px;">
+                  <div class="form-group">
+                    <label for="cfg-shoutout-min">ขั้นต่ำส่งข้อความเชียร์ (บาท)</label>
+                    <input type="number" id="cfg-shoutout-min" class="input-field mono" min="0" />
+                  </div>
+                  <div class="form-group">
+                    <label for="cfg-milestone-goal">เป้าหมาย Milestone (โหวต)</label>
+                    <input type="number" id="cfg-milestone-goal" class="input-field mono" min="50" />
+                  </div>
+                </div>
+                <button id="btn-save-pricing-rules" class="btn btn-primary btn-sm" style="margin-top:12px;">💾 บันทึกกติกา &amp; โปรโมชั่น</button>
+              </div>
+            </div>
+
+            <div class="panel-card" style="margin-top: 20px;">
+              <div class="panel-head-row">
+                <h3 class="panel-title">จัดการแพ็กเกจโหวตแบบขั้นบันได</h3>
+                <button id="btn-add-package" class="btn btn-primary btn-sm">+ เพิ่มแพ็กเกจใหม่</button>
+              </div>
+              <div id="admin-packages-list" class="admin-packages-list"></div>
+            </div>
+          </div>
+
+          <!-- Admin Tab 4: Bands Manager -->
+          <div id="admin-tab-bands" class="admin-tab-panel">
+            <!-- Quick Band Count Stepper Card -->
+            <div class="panel-card band-count-card">
+              <div class="band-count-header">
+                <div>
+                  <h3 class="panel-title" style="margin-bottom:4px;">🎛️ เพิ่ม / ลดจำนวนวงดนตรี Full Band</h3>
+                  <p class="muted-text" style="margin:0;">ปรับจำนวนวงที่เข้าแข่งขันได้ทันที ระบบจะสร้าง/ลบช่องวงอัตโนมัติ (รองรับ 1 – 30 วง) และแก้ชื่อแต่ละวงด้านล่างได้เลย</p>
+                </div>
+                <div class="band-count-badge">
+                  <span>จำนวนวงตอนนี้</span>
+                  <strong id="admin-band-count-display" class="mono">6</strong>
+                  <span>วง</span>
+                </div>
+              </div>
+
+              <div class="band-stepper-row">
+                <div class="band-stepper-controls">
+                  <button type="button" id="btn-band-count-dec" class="btn btn-danger btn-sm">− ลด 1 วง</button>
+                  <div class="band-count-input-group">
+                    <input type="number" id="cfg-band-count" class="input-field mono band-count-input" min="1" max="30" value="6" aria-label="จำนวนวงดนตรี" />
+                    <button type="button" id="btn-band-count-apply" class="btn btn-glass btn-sm">ตั้งจำนวนนี้</button>
+                  </div>
+                  <button type="button" id="btn-band-count-inc" class="btn btn-primary btn-sm">+ เพิ่ม 1 วง</button>
+                </div>
+
+                <div class="band-preset-pills">
+                  <span class="muted-text" style="font-size:0.8rem;">ตั้งค่าด่วน:</span>
+                  <button type="button" class="pill-btn" data-band-preset="4">4 วง</button>
+                  <button type="button" class="pill-btn" data-band-preset="6">6 วง</button>
+                  <button type="button" class="pill-btn" data-band-preset="8">8 วง</button>
+                  <button type="button" class="pill-btn" data-band-preset="10">10 วง</button>
+                  <button type="button" class="pill-btn" data-band-preset="12">12 วง</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="admin-two-col" style="margin-top: 20px;">
+              <div class="panel-card">
+                <div class="panel-head-row">
+                  <h3 class="panel-title">รายชื่อวง Full Band ทั้งหมด (<span id="admin-band-list-count">6</span> วง)</h3>
+                  <span class="muted-text" style="font-size:0.78rem;">แก้ไขข้อมูลแล้วกด "บันทึก" ในแถวได้เลย</span>
+                </div>
+                <div id="admin-bands-list" class="admin-bands-list"></div>
+              </div>
+
+              <div class="panel-card">
+                <h3 class="panel-title">+ เพิ่มวงใหม่แบบระบุรายละเอียด</h3>
+                <form id="admin-add-band-form" class="form-stack">
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="new-band-num">หมายเลขวง</label>
+                      <input type="text" id="new-band-num" class="input-field mono" placeholder="เช่น FB07" required />
+                    </div>
+                    <div class="form-group">
+                      <label for="new-band-color">สีประจำวง</label>
+                      <input type="color" id="new-band-color" class="input-field color-picker" value="#658B28" />
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="new-band-name">ชื่อวง Full Band</label>
+                    <input type="text" id="new-band-name" class="input-field" placeholder="เช่น BLOSSOM ENGINE" required />
+                  </div>
+                  <div class="form-row-2">
+                    <div class="form-group">
+                      <label for="new-band-genre">แนวเพลง</label>
+                      <input type="text" id="new-band-genre" class="input-field" placeholder="เช่น Indie Pop / Rock" required />
+                    </div>
+                    <div class="form-group">
+                      <label for="new-band-song">เพลงที่ใช้ประกวด</label>
+                      <input type="text" id="new-band-song" class="input-field" placeholder="ชื่อเพลง..." required />
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="new-band-poster">รูปโปรไฟล์วง (ไม่บังคับ — ระบบสร้างโปสเตอร์ให้อัตโนมัติ)</label>
+                    <input type="file" id="new-band-poster" accept="image/*" class="input-field" />
+                  </div>
+                  <button type="submit" class="btn btn-primary">+ เพิ่มวง Full Band</button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- Admin Tab 5: Slip Verification Mode & API -->
+          <div id="admin-tab-system" class="admin-tab-panel">
+            <div class="admin-two-col">
+              <div class="panel-card">
+                <h3 class="panel-title">โหมดการตรวจสอบสลิปเงิน</h3>
+                <form id="admin-verify-form" class="form-stack">
+                  <div class="radio-cards">
+                    <label class="radio-card">
+                      <input type="radio" name="verifyMode" value="auto_qr" />
+                      <span>
+                        <strong>1. ตรวจ BOT Mini-QR อัตโนมัติ + กันสลิปซ้ำ (แนะนำ)</strong>
+                        <small>สแกนรหัสธนาคารและเลข Ref จาก Mini-QR บนสลิปไทย อนุมัติทันทีหากไม่ซ้ำ ใช้งานได้ทันทีโดยไม่ต้องจ่ายค่า API</small>
+                      </span>
+                    </label>
+                    <label class="radio-card">
+                      <input type="radio" name="verifyMode" value="manual_queue" />
+                      <span>
+                        <strong>2. ส่งเข้าคิวรอแอดมินตรวจอนุมัติ (Manual Review)</strong>
+                        <small>ระบบสแกน Ref และกันสลิปซ้ำให้ แต่ให้ทีมงาน SMO กดดูรูปสลิปและยืนยันยอดเงินก่อนบวกคะแนน</small>
+                      </span>
+                    </label>
+                    <label class="radio-card">
+                      <input type="radio" name="verifyMode" value="api_proxy" />
+                      <span>
+                        <strong>3. เชื่อมต่อ API ตรวจสลิปธนาคารจริง (SlipOK / EasySlip)</strong>
+                        <small>เช็คยอดเงิน ชื่อบัญชีปลายทาง และเวลาโอนตรงจากข้อมูลธนาคาร 100% อัตโนมัติ</small>
+                      </span>
+                    </label>
+                  </div>
+
+                  <div id="api-config-fields" class="form-stack">
+                    <div class="form-row-2">
+                      <div class="form-group">
+                        <label for="cfg-api-provider">ผู้ให้บริการ Slip API</label>
+                        <select id="cfg-api-provider" class="input-field">
+                          <option value="slipok">SlipOK</option>
+                          <option value="easyslip">EasySlip</option>
+                        </select>
+                      </div>
+                      <div class="form-group">
+                        <label for="cfg-api-endpoint">Proxy Endpoint URL</label>
+                        <input type="text" id="cfg-api-endpoint" class="input-field mono" placeholder="/api/verify-slip" />
+                      </div>
+                    </div>
+                    <div class="form-row-2">
+                      <div class="form-group">
+                        <label for="cfg-api-branch">SlipOK Branch ID (ถ้าใช้ SlipOK)</label>
+                        <input type="text" id="cfg-api-branch" class="input-field mono" placeholder="เช่น 12345" />
+                      </div>
+                      <div class="form-group">
+                        <label for="cfg-api-key">API Key / Bearer Token</label>
+                        <input type="password" id="cfg-api-key" class="input-field mono" placeholder="กรอกคีย์ API (หรือตั้งใน ENV บนเซิร์ฟเวอร์)" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <label class="checkbox-row">
+                    <input type="checkbox" id="cfg-fallback-queue" />
+                    <span>หากภาพสลิปไม่ชัด/อ่าน Mini-QR ไม่ได้ ให้ส่งเข้าคิวรอแอดมินตรวจแทนการปฏิเสธทันที</span>
+                  </label>
+
+                  <button type="submit" class="btn btn-primary">💾 บันทึกการตั้งค่าระบบตรวจสลิป</button>
+                </form>
+              </div>
+
+              <div class="panel-card">
+                <h3 class="panel-title">ตั้งค่างาน &amp; ความปลอดภัย</h3>
+                <form id="admin-event-form" class="form-stack">
+                  <div class="form-group">
+                    <label for="cfg-event-name">ชื่องาน / ชื่อเว็บไซต์</label>
+                    <input type="text" id="cfg-event-name" class="input-field" />
+                  </div>
+                  <div class="form-group">
+                    <label for="cfg-event-subtitle">คำอธิบายงาน</label>
+                    <input type="text" id="cfg-event-subtitle" class="input-field" />
+                  </div>
+                  <div class="form-group">
+                    <label for="cfg-event-venue">วันที่ / สถานที่จัดงาน</label>
+                    <input type="text" id="cfg-event-venue" class="input-field" />
+                  </div>
+                  <div class="form-group">
+                    <label for="cfg-admin-pin">เปลี่ยนรหัส PIN แอดมิน</label>
+                    <input type="text" id="cfg-admin-pin" class="input-field mono" maxlength="12" />
+                  </div>
+                  <button type="submit" class="btn btn-primary">💾 บันทึกข้อมูลงาน</button>
+                </form>
+
+                <hr class="divider" />
+                <div class="danger-zone">
+                  <h4>รีเซ็ตข้อมูลทดสอบ</h4>
+                  <p class="muted-text">ล้างธุรกรรมทั้งหมดและคืนค่าวง Full Band เริ่มต้น</p>
+                  <button id="btn-reset-demo" class="btn btn-danger btn-sm">รีเซ็ตข้อมูลกลับเป็นค่าเริ่มต้น</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 3-STEP VOTING & SLIP MODAL ==================== -->
+  <div id="vote-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="vote-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker">MUSIC IN THE GARDEN • FULL BAND VOTING</span>
+          <h2 id="vote-modal-title" class="modal-title">โหวตให้วงโปรด</h2>
+        </div>
+        <button class="modal-close" data-action="close-vote-modal" aria-label="ปิดหน้าต่าง">✕</button>
+      </div>
+
+      <!-- Stepper -->
+      <div class="stepper" id="vote-stepper">
+        <div class="step-item active" data-step="1"><span class="step-num">1</span> เลือกแพ็กเกจ</div>
+        <div class="step-line"></div>
+        <div class="step-item" data-step="2"><span class="step-num">2</span> สแกน QR โอนเงิน</div>
+        <div class="step-line"></div>
+        <div class="step-item" data-step="3"><span class="step-num">3</span> แนบสลิปยืนยัน</div>
+      </div>
+
+      <div class="modal-body">
+        <!-- STEP 1: Select Band & Package -->
+        <div id="vote-step-1" class="vote-step active">
+          <div class="selected-band-bar">
+            <img id="modal-band-poster" class="band-mini-avatar" src="" alt="" />
+            <div class="selected-band-info">
+              <label for="modal-band-select" class="mini-label">กำลังโหวตให้วง Full Band:</label>
+              <select id="modal-band-select" class="band-select-inline"></select>
+            </div>
+            <div class="selected-band-score">
+              <span class="mini-label">คะแนนตอนนี้</span>
+              <strong id="modal-band-votes" class="mono">0</strong>
+            </div>
+          </div>
+
+          <div class="step-block">
+            <label class="field-heading">เลือกแพ็กเกจโหวต (ยิ่งแพ็กใหญ่ โบนัสยิ่งเยอะ)</label>
+            <div id="modal-packages-grid" class="modal-packages-grid"></div>
+          </div>
+
+          <div class="custom-amount-row">
+            <label for="modal-custom-amount">หรือระบุยอดโอนเอง (บาท):</label>
+            <div class="custom-input-wrap">
+              <span class="baht-prefix">฿</span>
+              <input type="number" id="modal-custom-amount" class="input-field mono" min="10" step="10" placeholder="เช่น 150" />
+            </div>
+          </div>
+
+          <!-- Live Breakdown Summary Box -->
+          <div id="modal-calc-summary" class="calc-summary-box"></div>
+
+          <div class="form-row-2" style="margin-top: 14px;">
+            <div class="form-group">
+              <label for="modal-voter-name">ชื่อเล่น / ชื่อแฟนคลับ (แสดงในฟีด)</label>
+              <input type="text" id="modal-voter-name" class="input-field" placeholder="เช่น พลอย วิศวะปี 2 (ไม่บังคับ)" maxlength="32" />
+            </div>
+            <div class="form-group">
+              <label for="modal-shoutout">
+                Garden Note ข้อความเชียร์ <span id="shoutout-unlock-badge" class="inline-badge">≥100฿</span>
+              </label>
+              <input type="text" id="modal-shoutout" class="input-field" placeholder="พิมพ์ข้อความส่งกำลังใจให้วง..." maxlength="100" />
+            </div>
+          </div>
+
+          <div class="modal-footer-bar">
+            <button class="btn btn-glass" data-action="close-vote-modal">ยกเลิก</button>
+            <button id="btn-to-step-2" class="btn btn-primary btn-lg">ไปหน้าสแกน QR โอนเงิน →</button>
+          </div>
+        </div>
+
+        <!-- STEP 2: Payment QR Code -->
+        <div id="vote-step-2" class="vote-step">
+          <div class="qr-payment-layout">
+            <div class="qr-display-col">
+              <div class="promptpay-header-bar">
+                <span class="pp-badge">Thai QR Payment</span>
+                <span id="modal-qr-mode-tag" class="pp-sub">PromptPay</span>
+              </div>
+              <div id="modal-qr-holder" class="modal-qr-holder"></div>
+              <button id="btn-download-qr" type="button" class="btn btn-glass btn-sm" style="width:100%; margin-top:10px;">
+                ⬇️ บันทึกรูป QR ไว้สแกนในแอปธนาคาร
+              </button>
+            </div>
+
+            <div class="qr-details-col">
+              <div class="transfer-amount-box">
+                <span class="mini-label">ยอดเงินที่ต้องโอนให้ตรงเป๊ะ</span>
+                <strong id="modal-pay-amount" class="pay-amount-big mono">฿100.00</strong>
+                <span id="modal-pay-votes-pill" class="pay-votes-pill">ได้รับ 13 โหวต</span>
+              </div>
+
+              <div class="bank-info-list">
+                <div class="bank-info-row">
+                  <span>ชื่อบัญชี</span>
+                  <strong id="modal-pay-acc-name">-</strong>
+                </div>
+                <div class="bank-info-row">
+                  <span>ช่องทาง</span>
+                  <strong id="modal-pay-bank">-</strong>
+                </div>
+                <div class="bank-info-row" id="modal-pay-id-row">
+                  <span>พร้อมเพย์ / เลขบัญชี</span>
+                  <div class="copy-inline">
+                    <strong id="modal-pay-pp-id" class="mono">-</strong>
+                    <button type="button" id="btn-copy-pp" class="btn-tiny">คัดลอก</button>
+                  </div>
+                </div>
+                <div class="bank-info-row">
+                  <span>โหวตให้วง</span>
+                  <strong id="modal-pay-band-name" class="accent-meadow">-</strong>
+                </div>
+              </div>
+
+              <div class="tip-box">
+                💡 <strong>ข้อแนะนำ:</strong> หลังโอนเงินสำเร็จ กรุณาเซฟรูปสลิปฉบับเต็ม (ให้เห็น Mini-QR มุมขวาล่างชัดๆ) แล้วกดปุ่มด้านล่างเพื่อแนบสลิปยืนยันคะแนนทันที
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-footer-bar">
+            <button id="btn-back-step-1" class="btn btn-glass">← แก้ไขแพ็กเกจ</button>
+            <button id="btn-to-step-3" class="btn btn-primary btn-lg">โอนเงินแล้ว — แนบสลิปเลย →</button>
+          </div>
+        </div>
+
+        <!-- STEP 3: Upload & Verify Slip -->
+        <div id="vote-step-3" class="vote-step">
+          <div class="slip-upload-layout">
+            <div>
+              <label for="slip-file-input" id="slip-dropzone" class="slip-dropzone">
+                <input type="file" id="slip-file-input" accept="image/*" hidden />
+                <div id="slip-drop-placeholder" class="drop-placeholder">
+                  <div class="drop-icon">🧾</div>
+                  <strong>คลิกเพื่ออัปโหลด หรือ ลากรูปสลิปโอนเงินมาวาง</strong>
+                  <span>รองรับสลิปทุกธนาคารไทย (K PLUS, SCB, Krungthai, BBL, KMA, ttb, ออมสิน)</span>
+                </div>
+                <img id="slip-preview-img" class="slip-preview-img hidden" alt="ตัวอย่างสลิป" />
+              </label>
+
+              <div class="demo-slip-bar">
+                <button type="button" id="btn-generate-demo-slip" class="btn btn-outline-meadow btn-sm">
+                  🧪 สร้างสลิปจำลองทดสอบ (มี Mini-QR จริง)
+                </button>
+                <button type="button" id="btn-reuse-last-slip" class="btn btn-glass btn-sm hidden">
+                  ♻️ ทดลองส่งสลิปเดิมซ้ำ (ทดสอบกันโกง)
+                </button>
+              </div>
+            </div>
+
+            <div class="slip-scan-panel">
+              <h3 class="scan-panel-title">ผลการตรวจสอบสลิปอัตโนมัติ</h3>
+              <div id="slip-scan-status" class="scan-status-box scan-idle">
+                <p>ยังไม่ได้เลือกไฟล์สลิป • กรุณาอัปโหลดรูปสลิปโอนเงิน (หรือกดปุ่มสร้างสลิปจำลองเพื่อทดสอบระบบสแกน Mini-QR ทันที)</p>
+              </div>
+
+              <div id="slip-meta-card" class="slip-meta-card hidden">
+                <div class="meta-row"><span>ธนาคารผู้โอน</span><strong id="meta-bank">-</strong></div>
+                <div class="meta-row"><span>เลข Ref (จาก Mini-QR)</span><strong id="meta-ref" class="mono">-</strong></div>
+                <div class="meta-row"><span>ความถูกต้อง CRC-16</span><strong id="meta-crc">-</strong></div>
+                <div class="meta-row"><span>เช็คสลิปซ้ำในระบบ</span><strong id="meta-dup">-</strong></div>
+                <div class="meta-row"><span>ยอดแพ็กเกจ / คะแนน</span><strong id="meta-votes" class="accent-rose">-</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-footer-bar">
+            <button id="btn-back-step-2" class="btn btn-glass">← กลับไปดู QR</button>
+            <button id="btn-submit-vote" class="btn btn-success btn-lg" disabled>
+              ✅ ยืนยันสลิปและส่งคะแนนโหวต
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 4: Success Confirmation -->
+        <div id="vote-step-success" class="vote-step">
+          <div class="success-stage">
+            <div id="success-icon-ring" class="success-icon-ring">🌸</div>
+            <h3 id="success-headline" class="success-headline">โหวตสำเร็จแล้ว!</h3>
+            <p id="success-subtext" class="success-subtext"></p>
+            <div id="success-receipt-box" class="success-receipt-box"></div>
+            <div class="success-actions">
+              <button class="btn btn-primary" data-action="vote-again">🌸 โหวตเพิ่มอีก</button>
+              <button class="btn btn-glass" data-action="close-vote-modal">กลับไปดูผลโหวตสด</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slip Lightbox Modal (for Admin inspection) -->
+  <div id="slip-lightbox" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="lightbox-card">
+      <div class="lightbox-head">
+        <strong id="lightbox-title">ตรวจสอบรูปสลิป</strong>
+        <button class="modal-close" id="btn-close-lightbox">✕</button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightbox-img" src="" alt="รูปสลิปโอนเงิน" />
+        <div id="lightbox-meta" class="lightbox-meta"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Scripts (100% Local & Offline Ready) -->
+  <script src="vendor/qrcode.min.js"></script>
+  <script src="vendor/jsQR.js"></script>
+  <script src="js/promptpay-slip.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "music-in-the-garden-vote",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Music in the Garden (Full Band) Live Slip Voting Platform with Subdomain Separation",
+  "dependencies": {
+    "@vercel/blob": "^2.3.0",
+    "@vercel/functions": "^3.9.0"
+  }
+}
