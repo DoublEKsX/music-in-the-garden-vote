@@ -193,6 +193,7 @@
 
   // ==================== SUBDOMAIN SHELL & ROUTING ====================
   function applySiteModeChrome() {
+    document.body.dataset.siteMode = SITE_MODE;
     const navTabs = document.querySelector('.nav-tabs');
     const adminNavBtn = document.querySelector('.nav-tab[data-nav="admin"]');
     const stageNavBtn = document.querySelector('.nav-tab[data-nav="stage"]');
@@ -231,6 +232,85 @@
       }
       document.title = 'SMO ADMIN — MUSIC IN THE GARDEN';
     }
+
+    renderMobileBottomNav();
+  }
+
+  function renderMobileBottomNav() {
+    const dock = $('mobile-bottom-nav');
+    if (!dock) return;
+
+    if (SITE_MODE === 'admin') {
+      dock.innerHTML = `
+        <button type="button" class="mob-nav-item active" data-admin-tab="slips">
+          <span class="mob-nav-icon">🧾</span><span>สลิป</span>
+          <span id="mob-pending-badge" class="mob-badge hidden">0</span>
+        </button>
+        <button type="button" class="mob-nav-item" data-admin-tab="qr">
+          <span class="mob-nav-icon">📱</span><span>QR</span>
+        </button>
+        <button type="button" class="mob-nav-item" data-admin-tab="pricing">
+          <span class="mob-nav-icon">🏷️</span><span>โปรฯ</span>
+        </button>
+        <button type="button" class="mob-nav-item" data-admin-tab="bands">
+          <span class="mob-nav-icon">🎸</span><span>วง</span>
+        </button>
+        <button type="button" class="mob-nav-item" data-admin-tab="system">
+          <span class="mob-nav-icon">🛡️</span><span>ตั้งค่า</span>
+        </button>
+      `;
+    } else if (SITE_MODE === 'stage') {
+      const voteUrl = getSiblingSubdomainUrl('vote');
+      dock.innerHTML = `
+        <button type="button" class="mob-nav-item active" data-nav="stage">
+          <span class="mob-nav-icon">📺</span><span>จอเวทีสด</span>
+        </button>
+        <button type="button" class="mob-nav-item" data-action="stage-fullscreen">
+          <span class="mob-nav-icon">⛶</span><span>เต็มจอ</span>
+        </button>
+        <a class="mob-nav-item mob-fab" href="${escapeHtml(voteUrl)}" target="_blank" rel="noopener">
+          <span class="mob-nav-icon">🌸</span><span>ไปหน้าโหวต</span>
+        </a>
+      `;
+    } else if (SITE_MODE === 'vote') {
+      dock.innerHTML = `
+        <button type="button" class="mob-nav-item active" data-nav="vote">
+          <span class="mob-nav-icon">🌸</span><span>หน้าแรก</span>
+        </button>
+        <button type="button" class="mob-nav-item" data-nav="leaderboard">
+          <span class="mob-nav-icon">🏆</span><span>อันดับ</span>
+        </button>
+        <button type="button" class="mob-nav-item mob-fab" data-action="open-vote-modal">
+          <span class="mob-nav-icon">🔥</span><span>โหวตเลย</span>
+        </button>
+        <button type="button" class="mob-nav-item" data-action="scroll-pricing">
+          <span class="mob-nav-icon">🏷️</span><span>แพ็กเกจ</span>
+        </button>
+        <button type="button" class="mob-nav-item" data-nav="stage">
+          <span class="mob-nav-icon">📺</span><span>จอเวที</span>
+        </button>
+      `;
+    } else {
+      // Local dev ('all' mode)
+      dock.innerHTML = `
+        <button type="button" class="mob-nav-item active" data-nav="vote">
+          <span class="mob-nav-icon">🌸</span><span>โหวต</span>
+        </button>
+        <button type="button" class="mob-nav-item" data-nav="leaderboard">
+          <span class="mob-nav-icon">🏆</span><span>อันดับ</span>
+        </button>
+        <button type="button" class="mob-nav-item mob-fab" data-action="open-vote-modal">
+          <span class="mob-nav-icon">🔥</span><span>โหวตเลย</span>
+        </button>
+        <button type="button" class="mob-nav-item" data-nav="stage">
+          <span class="mob-nav-icon">📺</span><span>จอเวที</span>
+        </button>
+        <button type="button" class="mob-nav-item" data-nav="admin">
+          <span class="mob-nav-icon">⚙️</span><span>แอดมิน</span>
+          <span id="mob-pending-badge" class="mob-badge hidden">0</span>
+        </button>
+      `;
+    }
   }
 
   function switchView(viewName) {
@@ -251,7 +331,7 @@
     document.querySelectorAll('.view-section').forEach((sec) => {
       sec.classList.toggle('active', sec.id === 'view-' + viewName);
     });
-    document.querySelectorAll('.nav-tab').forEach((btn) => {
+    document.querySelectorAll('.nav-tab, .mob-nav-item[data-nav]').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.nav === viewName);
     });
     if (viewName === 'stage') renderStageView();
@@ -262,13 +342,14 @@
 
   function switchAdminTab(tabName) {
     ui.adminTab = tabName;
-    document.querySelectorAll('.admin-subtab').forEach((b) => {
+    document.querySelectorAll('.admin-subtab, .mob-nav-item[data-admin-tab]').forEach((b) => {
       b.classList.toggle('active', b.dataset.adminTab === tabName);
     });
     document.querySelectorAll('.admin-tab-panel').forEach((p) => {
       p.classList.toggle('active', p.id === 'admin-tab-' + tabName);
     });
     if (tabName === 'qr') renderAdminQrPreview();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   // ==================== MASTER RENDER ====================
@@ -284,15 +365,15 @@
     $('nav-event-name').textContent = state.event.name;
     $('nav-total-votes').textContent = formatNumber(totalVotes);
 
-    const pendingBadge = $('nav-pending-badge');
-    if (pendingBadge) {
+    [$('nav-pending-badge'), $('mob-pending-badge')].forEach((badgeEl) => {
+      if (!badgeEl) return;
       if (pendingCount > 0) {
-        pendingBadge.textContent = pendingCount;
-        pendingBadge.classList.remove('hidden');
+        badgeEl.textContent = pendingCount;
+        badgeEl.classList.remove('hidden');
       } else {
-        pendingBadge.classList.add('hidden');
+        badgeEl.classList.add('hidden');
       }
-    }
+    });
 
     $('hero-organizer').textContent = state.event.organizer || 'ENG • SMO คณะวิศวกรรมศาสตร์';
     $('hero-tagline').textContent = `“ ${state.event.tagline || 'ALL MUSIC IS BEAUTIFUL'} ”`;
@@ -1538,6 +1619,21 @@
         if (act === 'open-vote-modal') openVoteModal(null, 100);
         if (act === 'close-vote-modal') closeVoteModal();
         if (act === 'vote-again') openVoteModal(ui.selectedBandId, ui.selectedAmount);
+        if (act === 'scroll-pricing') {
+          if (ui.currentView !== 'vote') switchView('vote');
+          setTimeout(() => {
+            const target = $('pricing-section');
+            if (target) target.scrollIntoView({ behavior: 'smooth' });
+          }, 60);
+        }
+        if (act === 'stage-fullscreen') {
+          const target = document.documentElement;
+          if (!document.fullscreenElement) {
+            target.requestFullscreen && target.requestFullscreen();
+          } else {
+            document.exitFullscreen && document.exitFullscreen();
+          }
+        }
         return;
       }
 
